@@ -54,8 +54,11 @@ Then `Developer` > `Configure Third-Party Inference`.
   clear them to blank. Same for the Model catalog URL field.
 - Stream idle timeout: leave `300`. Server-side Auto mode checks: OFF.
 
-**Step 6 — Add the 3 models.**
-In the MODELS section click `+ Add model` three times. Fill exactly:
+**Step 6 — Add your models.**
+In the MODELS section click `+ Add model` for each model you want
+(three is a good number). The Model ID must be the alias ID from your
+`aliases.json`, NOT the real Go model name. Example for the default
+`aliases.json` in this repo:
 
 | Model ID | Display name | Tier alias | Claude model behind this ID |
 |---|---|---|---|
@@ -63,8 +66,24 @@ In the MODELS section click `+ Add model` three times. Fill exactly:
 | `anthropic/go-2` | MiniMax M3.1 Flash | `sonnet` | `claude-sonnet-5-5` |
 | `anthropic/go-3` | Muse Spark 1.3 Contributor | `sonnet` | `claude-sonnet-5-5` |
 
-Offer 1M-context variant: OFF for all three (they are already 1M).
-Max effort: leave blank.
+Rules for your own picks:
+- Fast/cheap models (Flash, small) → Tier alias `haiku`, behind
+  `claude-haiku-5-5`.
+- Strong/reasoning models → Tier alias `sonnet`, behind
+  `claude-sonnet-5-5`.
+- Offer 1M-context variant: OFF for all (Go models already run at 1M
+  natively; that toggle only adds Claude's separate 1M SKU).
+- Max effort: leave blank.
+- Best compatibility: models whose native API is `messages`
+  (Claude models, MiniMax-M3, Qwen, MiniMax-M4) need no translation.
+  `chat-completions` models (DeepSeek, Kimi, GLM, MiniMax Flash, Hy,
+  MiMo, LongCat, Step) translate well. `responses`-only models
+  (Spark Contributors, GPT Lunas, Grok) and decision/embedding models
+  may fail — test them last.
+- See all your available models at
+  `https://opencode.ai/inference/go/v1/models` or on your Go page.
+  Copy the exact model ID into `aliases.json`, keep the alias ID in
+  `anthropic/go-N` form (no brand names — desktop blocklists grow).
 
 **Step 7 — Apply and chat.**
 Click `Test connection` (should pass), then `Apply Changes`, `Relaunch`.
@@ -104,5 +123,9 @@ Right-click `start-claude-go-proxy.bat` > Create shortcut. Press
   so these chats stay on this PC. Move to a new PC via
   Settings > Import & export > Export/Import.
 - Bringing old claude.ai chats: Settings > Import & export > Import…
-  (needs `claudeAiImport.enabled: true` in your config — see below).
-  One-time copy, attachments must be re-added.
+  If it says import isn't enabled for your deployment, enable it first:
+  in the third-party config window use Export to save your JSON, add
+  `"claudeAiImport": {"enabled": true, "exportEnabled": true}`,
+  load it back via Import configuration, Apply Changes, relaunch.
+  Then choose your claude.ai export zip (download it fresh — the email
+  link expires in 24 hours). One-time copy, attachments must be re-added.
