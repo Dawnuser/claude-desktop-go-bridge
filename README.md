@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="Claude Desktop Go Bridge — OpenCode Go models inside Claude Desktop" width="640">
+</p>
+
 # Claude Desktop Go Bridge
 
 Use your OpenCode Go subscription inside the Claude Desktop app.
