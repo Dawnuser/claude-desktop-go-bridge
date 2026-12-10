@@ -4,6 +4,10 @@
 
 # Claude Desktop Go Bridge
 
+> **Claude Desktop — without Claude's subscription, and without its model list.**
+> Your full OpenCode Go lineup, chatting inside the app you already like.
+> One tiny proxy on your own PC. Your key never leaves it.
+
 Use your OpenCode Go subscription inside the Claude Desktop app.
 No Claude subscription needed. No installs needed (Python only).
 
