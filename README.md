@@ -8,9 +8,23 @@ Anthropic models. This tiny local proxy shows it safe IDs
 (`anthropic/go-1`, `go-2`, `go-3`) and forwards each chat to your real
 Go model. Your key never leaves your own PC.
 
-> Each person uses their OWN Go key. Never share keys. One key = one
+> Each person uses their OWN key. Never share keys. One key = one
 > person. Sharing one key drains that person's limits and can get the
 > workspace flagged.
+
+## About
+
+Claude Desktop's third-party (gateway) mode only accepts model IDs that
+look like Anthropic models, so OpenCode model names get rejected in its
+setup screen. This bridge runs on your own PC and shows Desktop safe
+alias IDs, then forwards each chat to your real OpenCode model with
+your key. No cloud service, no account, no data leaves your machine
+except your chat requests going to OpenCode — same as using OpenCode
+itself.
+
+Made for people with an OpenCode subscription (Go recommended,
+pay-as-you-go also works) who prefer Claude Desktop as their chat app.
+Bring your own key; nothing here gives or needs anyone else's access.
 
 ## You need
 
